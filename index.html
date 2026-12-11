@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anish Goel · UX and game design</title>
+<meta name="description" content="Anish Goel designs apps and makes games. UX, product UI and game design from SCAD, Savannah.">
+<meta property="og:title" content="Anish Goel · UX and game design">
+<meta property="og:description" content="I design apps and make games. Same hand, different numbers.">
+<meta property="og:image" content="images/hc/share.jpg">
+<meta name="theme-color" content="#f3ecdc">
+<link rel="icon" href="favicon-ag.svg">
+<link rel="preload" href="fonts/hand/anish-hand.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Anish Hand";src:url(fonts/hand/anish-hand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Kalam";src:url(fonts/hand/kalam-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{
+  --paper:#f4eddd; --card:#fbf7ee; --ink:#1d2a6b; --ink-soft:#3b4782; --red:#c23a2b;
+  --pencil:#6f6a62; --rule:rgba(64,104,186,.16); --margin:rgba(205,72,64,.55);
+  --lh:40px; --fs:24px; --gut:clamp(20px,5vw,72px); --mx:96px;
+  --hand:"Anish Hand","Kalam","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font:400 var(--fs)/var(--lh) var(--hand);
+  background-color:var(--paper);
+  background-image:linear-gradient(rgba(246,240,227,.62),rgba(246,240,227,.62)),url(images/hc/paper.jpg);
+  background-size:auto,1600px auto;background-attachment:scroll,fixed;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.sheet{position:relative;min-height:100vh;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px) var(--lh));
+  background-position:0 12px}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:var(--mx);width:2px;background:var(--margin);box-shadow:5px 0 0 rgba(205,72,64,.25);pointer-events:none}
+a{color:inherit}
+p{margin:0 0 var(--lh)}
+h1,h2,h3{font-weight:400;margin:0}
+.wrap{padding-left:calc(var(--mx) + var(--gut));padding-right:var(--gut);max-width:1500px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--card);padding:6px 14px;z-index:99;border-radius:6px}
+.skip:focus{left:12px}
+:focus-visible{outline:3px dashed var(--red);outline-offset:4px;border-radius:4px}
+.pencil{color:var(--pencil)}
+.red{color:var(--red)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+
+.pen{position:relative;text-decoration:none;display:inline-block;min-height:44px;line-height:44px}
+.pen svg{position:absolute;left:0;bottom:4px;width:100%;height:12px;overflow:visible;pointer-events:none}
+.pen svg path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset .45s ease}
+.pen:hover svg path,.pen:focus-visible svg path{stroke-dashoffset:0}
+.pen.solid svg path{stroke-dashoffset:0}
+
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;
+  background:linear-gradient(rgba(244,237,221,.94),rgba(244,237,221,.82));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.nav .me{font-size:34px;white-space:nowrap}
+.nav ul a{white-space:nowrap}
+section,.ball,#work{scroll-margin-top:84px}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,34px);list-style:none;margin:0;padding:0;font-size:24px}
+
+.hand{display:block;overflow:visible}
+.hand .g{filter:url(#boil)}
+.hand .skin{fill:var(--card);stroke:var(--ink);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
+.hand .line{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.hand .hatch{fill:none;stroke:var(--ink);stroke-width:1.4;opacity:.45;stroke-linecap:round}
+.hand .f{transform-box:view-box;transition:transform .42s cubic-bezier(.3,1.5,.5,1)}
+.hand .f.c{transform:scaleY(.26)}
+.hand .f .skin,.hand .f .line{vector-effect:non-scaling-stroke}
+.hand .th{transform-box:view-box;transform-origin:56px 228px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.hand[data-t="in"] .th{transform:rotate(64deg)}
+.hand[data-t="out"] .th{transform:rotate(-40deg)}
+.hand[data-t="up"] .th{transform:translate(-2px,-58px) rotate(-4deg)}
+.mirror{transform:scaleX(-1)}
+
+.loader{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background-color:var(--paper);
+  background-image:linear-gradient(rgba(246,240,227,.62),rgba(246,240,227,.62)),url(images/hc/paper.jpg);background-size:auto,1600px auto;
+  transition:opacity .5s ease,visibility .5s}
+.loader.done{opacity:0;visibility:hidden}
+.loader .in{display:flex;align-items:center;gap:28px}
+.loader .hand{width:150px}
+.loader .n{font-size:150px;line-height:1;color:var(--red);min-width:1ch}
+.loader .say{position:absolute;bottom:18vh;width:100%;text-align:center;color:var(--pencil)}
+
+.hero{min-height:calc(100svh - 72px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:'intro stage' 'toss stage' 'result stage';column-gap:24px;align-content:center;align-items:end;padding-top:30px;padding-bottom:var(--lh)}
+.intro{grid-area:intro}.toss{grid-area:toss}.result{grid-area:result}.stage{grid-area:stage;align-self:center}
+.hero h1{font-size:clamp(76px,min(10vw,17vh),180px);line-height:.95;margin-left:-.04em}
+.hero h1 span{display:block}
+.hero h1 span:last-child{padding-left:.55em}
+.hero .lede{font-size:clamp(28px,2.5vw,38px);line-height:1.45;margin:18px 0 8px;max-width:22ch}
+.hero .who{color:var(--pencil);max-width:40ch;margin-bottom:24px;font-size:22px}
+.toss .q{font-size:30px}
+.call{display:flex;gap:28px;margin-top:6px;flex-wrap:wrap}
+.btn-h{position:relative;font-size:38px;padding:6px 26px;min-height:56px;transition:transform .15s ease}
+.btn-h svg{position:absolute;inset:-6px -10px;width:calc(100% + 20px);height:calc(100% + 12px);overflow:visible;pointer-events:none}
+.btn-h svg path{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.btn-h:hover{transform:translateY(-2px) rotate(-1.5deg)}
+.btn-h:active{transform:translateY(1px) scale(.97)}
+.btn-h.red{color:var(--red)}
+.btn-h.red svg path{stroke:var(--red)}
+.stage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;justify-items:center;max-width:460px;margin-left:auto;width:100%}
+.stage .who-h{text-align:center;color:var(--pencil);font-size:22px}
+.stage [data-hand]{width:min(190px,100%)}
+.stage .num{font-size:64px;line-height:1;height:64px;color:var(--red);text-align:center;opacity:0;transform:translateY(8px);transition:.3s}
+.stage.shown .num{opacity:1;transform:none}
+.pump{animation:pump .32s ease-in-out 3}
+@keyframes pump{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(-6deg)}}
+.result{min-height:calc(var(--lh)*3);margin-top:20px;font-size:28px;line-height:40px}
+.result .sum{color:var(--red);font-size:36px;line-height:44px}
+.result .pick{display:flex;gap:24px;margin-top:10px;flex-wrap:wrap}
+.skipto{color:var(--pencil);font-size:22px}
+
+.game{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,5vw,80px);padding-top:calc(var(--lh)*2)}
+.aside{position:sticky;top:96px;align-self:start;height:calc(100vh - 120px);display:flex;flex-direction:column}
+.aside .row{display:flex;align-items:flex-end;gap:14px}
+.aside [data-hand]{width:170px}
+.aside .run{font-size:120px;line-height:.8;color:var(--red);min-width:1ch}
+.board{margin-top:var(--lh);border:2.5px solid var(--ink);border-radius:6px 14px 8px 12px;padding:6px 14px;transform:rotate(-1deg);background:rgba(251,247,238,.55)}
+.board div{display:flex;justify-content:space-between;gap:16px;font-size:24px}
+.board .now{color:var(--red)}
+.balls{display:flex;gap:4px;margin-top:var(--lh);flex-wrap:wrap}
+.balls button{position:relative;width:44px;height:44px;font-size:28px;line-height:44px;text-align:center}
+.balls button svg{position:absolute;inset:-2px;width:48px;height:48px;overflow:visible;pointer-events:none}
+.balls button svg path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:170;stroke-dashoffset:170;transition:stroke-dashoffset .4s}
+.balls button.on svg path,.balls button:hover svg path{stroke-dashoffset:0}
+.note{margin-top:auto;color:var(--pencil);font-size:21px;line-height:30px;transform:rotate(-2deg);max-width:240px}
+.note b{font-weight:400;color:var(--red)}
+
+.inn-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:12px}
+.inn-h h2{font-size:clamp(46px,5.5vw,84px);line-height:1}
+.inn-h h2 small{display:block;font-size:26px;line-height:var(--lh);color:var(--pencil);margin-bottom:6px}
+.swap{color:var(--pencil);font-size:22px}
+.innings{padding-bottom:calc(var(--lh)*3)}
+.innings + .innings{border-top:2px dashed rgba(29,42,107,.25);padding-top:calc(var(--lh)*2)}
+.ball{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,3.5vw,56px);align-items:center;min-height:min(78vh,720px);padding:var(--lh) 0}
+.ball.alt .shot{order:2}
+.shot{position:relative;display:block;background:#fff;padding:12px 12px 14px;box-shadow:0 10px 24px rgba(50,38,14,.16),0 1px 2px rgba(50,38,14,.2);transform:rotate(var(--r,-1.2deg));transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .35s}
+.ball.alt .shot{--r:1.1deg}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--b,#ddd)}
+.shot::before,.shot::after{content:"";position:absolute;top:-14px;width:96px;height:30px;background:rgba(236,226,190,.82);box-shadow:0 1px 2px rgba(0,0,0,.08);mix-blend-mode:multiply;z-index:1}
+.shot::before{left:18px;transform:rotate(-7deg)}
+.shot::after{right:18px;transform:rotate(6deg)}
+.ball:hover .shot{transform:rotate(0deg) translateY(-3px);box-shadow:0 18px 34px rgba(50,38,14,.2),0 1px 2px rgba(50,38,14,.2)}
+.shot img{transition:transform .5s ease}
+.ball:hover .shot img{transform:scale(1.02)}
+.shot{overflow:visible}
+.shot .clip{overflow:hidden}
+.txt .no{font-size:28px;color:var(--red)}
+.txt h3{font-size:clamp(46px,4.6vw,72px);line-height:1;margin:2px 0 10px}
+.txt h3 a{text-decoration:none}
+.txt .meta{color:var(--pencil)}
+.txt .award{display:inline-block;color:var(--red);position:relative;margin:4px 0 0}
+.txt .award svg{position:absolute;left:-8px;bottom:0;width:calc(100% + 16px);height:10px;overflow:visible}
+.txt .award path{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round}
+.txt .line{max-width:34ch;margin-top:var(--lh)}
+.collapsed .ball{display:none}
+.bat{display:none;font-size:30px;margin-top:var(--lh)}
+.collapsed .bat{display:inline-block}
+
+.extras{padding-top:calc(var(--lh)*2);padding-bottom:calc(var(--lh)*3)}
+.sec-h{font-size:clamp(56px,7vw,110px);line-height:1}
+.sec-h + .pencil{margin-top:12px}
+.xgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:calc(var(--lh)*1.5);align-items:start}
+.x{text-decoration:none;display:block;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.x:hover{transform:translateY(-3px)}
+.x .shot{padding:9px 9px 10px}
+.x .shot img{aspect-ratio:4/3}
+.x:nth-child(2) .shot{--r:1.6deg}.x:nth-child(3) .shot{--r:-.8deg}.x:nth-child(4) .shot{--r:1.2deg}
+.x h3{font-size:34px;line-height:40px;margin-top:22px}
+.x p{font-size:21px;line-height:30px;color:var(--ink-soft);margin:4px 0 0}
+.x .tag{color:var(--red);font-size:21px}
+.scrap{background:var(--card);padding:26px 22px 22px;box-shadow:0 8px 20px rgba(50,38,14,.14);transform:rotate(-1.4deg);position:relative;aspect-ratio:4/3.3;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 29px,var(--rule) 29px 30px)}
+.scrap .big{font-size:44px;line-height:48px}
+.scrap::before{content:"";position:absolute;top:-13px;left:50%;width:90px;height:28px;margin-left:-45px;background:rgba(236,226,190,.82);transform:rotate(-3deg);mix-blend-mode:multiply}
+
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center;padding-top:calc(var(--lh)*2);padding-bottom:calc(var(--lh)*3);min-height:90vh}
+.polaroid{background:#fff;padding:14px 14px 70px;box-shadow:0 14px 30px rgba(50,38,14,.2);transform:rotate(-3deg);position:relative;max-width:440px}
+.polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
+.polaroid .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:30px}
+.polaroid::before{content:"";position:absolute;top:-16px;left:50%;width:110px;height:32px;margin-left:-55px;background:rgba(236,226,190,.85);transform:rotate(2deg);mix-blend-mode:multiply}
+.about .txt2 p{max-width:36ch}
+.about .links{display:flex;gap:28px;flex-wrap:wrap}
+
+.contact{min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--lh)*2);padding-bottom:calc(var(--lh)*2)}
+.contact h2{font-size:clamp(70px,11vw,190px);line-height:.95}
+.contact .mail{font-size:clamp(26px,3.6vw,56px);margin-top:var(--lh);align-self:flex-start;color:var(--red);word-break:break-all;line-height:1.3}
+.contact .links{display:flex;gap:32px;flex-wrap:wrap;margin-top:var(--lh)}
+.foot{padding-top:var(--lh);padding-bottom:var(--lh);color:var(--pencil);font-size:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.badge{display:none}
+
+@media (max-width:1100px){
+  .xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  :root{--lh:34px;--fs:21px;--mx:26px;--gut:20px}
+  .sheet::before{box-shadow:4px 0 0 rgba(205,72,64,.2)}
+  .nav{height:64px}
+  .nav ul{font-size:19px;gap:10px}
+  .contact .mail{max-width:100%}
+  .nav .me{font-size:24px}
+  .hero{grid-template-columns:1fr;grid-template-areas:'intro' 'toss' 'stage' 'result';min-height:auto;padding-top:8px}
+  .contact .mail{font-size:clamp(18px,5.4vw,30px);word-break:normal}
+  .hero h1 span:last-child{padding-left:.35em}
+  .stage{max-width:300px;margin:16px auto 0}
+  .stage [data-hand]{width:120px}
+  .stage .num{font-size:48px;height:48px}
+  .game{grid-template-columns:1fr;padding-top:var(--lh)}
+  .aside{display:none}
+  .ball,.ball.alt{grid-template-columns:1fr;min-height:0;gap:22px;padding:calc(var(--lh)*1.25) 0}
+  .ball.alt .shot{order:0}
+  .xgrid{gap:28px 18px}
+  .x h3{font-size:28px;line-height:34px}
+  .scrap .big{font-size:34px;line-height:38px}
+  .about{grid-template-columns:1fr;min-height:0}
+  .polaroid{max-width:300px;margin:0 auto}
+  .badge{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:6px;
+    background:var(--card);border:2px solid var(--ink);border-radius:18px 12px 16px 14px;padding:4px 12px 4px 6px;box-shadow:0 8px 18px rgba(50,38,14,.18);
+    opacity:0;transform:translateY(16px);transition:.3s;pointer-events:none}
+  .badge.show{opacity:1;transform:none}
+  .badge [data-hand]{width:44px}
+  .badge .bn{font-size:34px;color:var(--red);line-height:1}
+  .badge .bs{font-size:18px;line-height:20px;color:var(--pencil)}
+}
+@media (max-width:560px){
+  .nav ul li.opt,.nav .ln{display:none}
+  .xgrid{grid-template-columns:1fr}
+  .btn-h{font-size:32px}
+  .scrap{aspect-ratio:auto}
+}
+@media (max-width:360px){.nav ul{gap:8px;font-size:17px}.nav .me{font-size:21px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+  .loader{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="boil" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="1" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="in"><div data-hand="l"></div><div class="n" id="ln">1</div></div>
+  <div class="say">loading, one finger at a time</div>
+</div>
+
+<div class="sheet">
+<header class="nav wrap">
+  <a class="me pen" href="#top">Anish<span class="ln"> Goel</span><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+  <nav aria-label="Main"><ul>
+    <li><a class="pen" href="#work">work<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
+    <li class="opt"><a class="pen" href="#extras">extras<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
+    <li><a class="pen" href="#about">about<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
+    <li><a class="pen" href="#contact">contact<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
+  </ul></nav>
+</header>
+
+<main id="top">
+<section class="hero wrap" aria-label="Intro">
+  <div class="intro">
+    <h1><span>Anish</span><span>Goel</span></h1>
+    <p class="lede">I design apps and make games. Same hand, different numbers.</p>
+    <p class="who">Sophomore at SCAD, studying Interactive Design and Game Development with a minor in UX. From Mumbai, working in Savannah.</p>
+  </div>
+    <div class="toss" id="toss">
+      <div class="q">Let's toss for who bats first. Call it:</div>
+      <div class="call">
+        <button class="btn-h" data-call="odd">odd<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M10 6 C40 -2 92 2 96 18 C100 34 60 40 30 37 C6 35 -2 24 4 14 C8 8 18 4 26 4"/></svg></button>
+        <button class="btn-h" data-call="even">even<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M86 5 C56 -2 8 2 4 18 C0 34 40 40 70 37 C94 35 102 24 96 14 C92 8 82 4 74 5"/></svg></button>
+      </div>
+    </div>
+    <div class="result" id="result" aria-live="polite"><a class="skipto pen" href="#work">or skip the toss and see the work<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a></div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="who-h">you</div><div class="who-h">me</div>
+    <div class="num" id="nYou"></div><div class="num" id="nMe"></div>
+    <div data-hand="you" class="mirror"></div><div data-hand="me"></div>
+  </div>
+</section>
+
+<div class="game wrap" id="work">
+  <aside class="aside" aria-label="Scoreboard">
+    <div class="row"><div data-hand="main"></div><div class="run" id="run">1</div></div>
+    <div class="board" id="board"></div>
+    <div class="balls" id="balls" aria-label="Jump to a project"></div>
+    <p class="note">one hand, many jobs: it loaded the page, threw the toss, keeps the score, and <b>gives a thumbs up</b> when you open a project.</p>
+  </aside>
+  <div id="innings"></div>
+</div>
+
+<section class="extras wrap" id="extras" aria-labelledby="xh">
+  <h2 class="sec-h" id="xh">Extras</h2>
+  <p class="pencil">Runs that didn't come off the bat, but still count.</p>
+  <div class="xgrid">
+    <a class="x" href="portfolios.html">
+      <div class="scrap"><div class="big">Portfolio websites</div><p style="margin-top:12px;font-size:21px;line-height:30px">I design and build portfolio sites for artists and designers, like this one.</p></div>
+      <h3>See the sites</h3>
+    </a>
+    <a class="x" href="work-ecgc.html">
+      <div class="shot"><img src="images/hc/ecgc.jpg" alt="Poster for the animated show Extra Credit Ghost Club" loading="lazy" style="object-position:50% 30%"></div>
+      <h3>Extra Credit Ghost Club</h3>
+      <span class="tag">special mention</span>
+      <p>I voice Kavir Acharya, the lead of an animated show in production.</p>
+    </a>
+    <a class="x" href="work-forsyth.html">
+      <div class="shot"><img src="images/covers/forsyth-wide.jpg" alt="Plant pattern from Forsyth Park in four colour harmonies" loading="lazy"></div>
+      <h3>Forsyth Patterns</h3>
+      <p>One plant motif, coloured four ways.</p>
+    </a>
+    <a class="x" href="work-buko.html">
+      <div class="shot"><img src="images/covers/buko-wide.jpg" alt="Buko Break candy packaging render" loading="lazy"></div>
+      <h3>Buko Break</h3>
+      <p>Candy packaging, modelled and animated in Blender.</p>
+    </a>
+  </div>
+</section>
+
+<section class="about wrap" id="about" aria-labelledby="ah">
+  <div class="polaroid"><img src="images/hc/me.jpg" alt="Anish Goel by a fountain in Savannah" loading="lazy"><div class="cap">that's me</div></div>
+  <div class="txt2">
+    <h2 class="sec-h" id="ah">The batter</h2>
+    <p style="margin-top:var(--lh)">I grew up in Mumbai playing hand cricket under the desk in school. Now I study game development at SCAD with a minor in UX, and I keep finding they are the same job: give someone a clear goal, make every input feel good, and get out of the way.</p>
+    <p>I've shipped an app in 48 hours, won a European Product Design Award with my DishCover team, and built games in Unity, Twine and Processing. I also voice the lead in an animated show.</p>
+    <div class="links">
+      <a class="pen" href="resume/Anish_Goel_Resume.pdf">Read my resume<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+      <a class="pen" href="classic.html">Old version of this site<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="contact wrap" id="contact" aria-labelledby="ch">
+  <h2 id="ch">Your turn<br>to bat.</h2>
+  <a class="mail pen solid" href="mailto:anishgoel.design@gmail.com">anishgoel.design@gmail.com<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+  <div class="links">
+    <a class="pen" href="https://linkedin.com/in/anishg-design">LinkedIn<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+    <a class="pen" href="https://instagram.com/anishg_dsgn">Instagram<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+    <a class="pen" href="contact.html">Contact form<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+  </div>
+</section>
+</main>
+<footer class="foot wrap"><span>Every letter on this page is my own handwriting, turned into a font.</span><span>© 2026 Anish Goel</span></footer>
+</div>
+
+<div class="badge" id="badge" aria-hidden="true"><div data-hand="badge"></div><div class="bn" id="bn">1</div><div class="bs" id="bs">UX<br>1/5</div></div>
+
+<script src="work.js"></script>
+<script>
+(() => {
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const UL = '<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg>';
+
+/* the hand: one component, many roles */
+const FINGERS = [[48,28,30],[80,28,18],[112,28,28],[144,26,52]];
+const BASE = 136;
+function handSVG(){
+  const f = FINGERS.map(([x,w,t])=>`<g class="f" style="transform-origin:${x+w/2}px ${BASE}px"><rect class="skin" x="${x}" y="${t}" width="${w}" height="${BASE+8-t}" rx="${w/2}"/><path class="line" d="M${x+7} ${t+16} q${w/2-7} -6 ${w-14} 0"/><path class="line" d="M${x+6} ${t+46} q${w/2-6} 4 ${w-12} 0" style="opacity:.6"/></g>`).join('');
+  return `<svg class="hand" viewBox="0 0 220 304" aria-hidden="true"><g class="g">${f}
+  <path class="skin" d="M44 140 C44 128 52 124 62 124 L164 124 C174 124 180 130 180 142 L180 214 C180 248 156 268 126 270 L100 270 C66 268 44 246 44 214 Z"/>
+  <path class="line" d="M72 268 L70 302 M154 264 L157 302"/>
+  <path class="line" d="M74 196 C98 186 124 190 154 178" style="opacity:.55"/>
+  <path class="line" d="M70 232 C92 222 112 226 132 212" style="opacity:.55"/>
+  <path class="hatch" d="M164 200 l10 -10 M160 216 l16 -16 M156 232 l20 -20 M150 248 l22 -22"/>
+  <g class="th"><rect class="skin" x="40" y="148" width="32" height="90" rx="16"/><path class="line" d="M47 164 q9 -6 18 0"/></g>
+  </g></svg>`;
+}
+function makeHand(el){
+  el.innerHTML = handSVG();
+  const svg = el.firstElementChild, fs = [...svg.querySelectorAll('.f')];
+  let cur = -1;
+  return {el, svg, set(n){
+    if(n===cur) return; cur=n;
+    const up = n>=1 && n<=5 ? Math.min(n,4) : 0;
+    fs.forEach((f,i)=>f.classList.toggle('c', i>=up));
+    svg.dataset.t = n===5 ? 'out' : n===6 ? 'up' : 'in';
+  }};
+}
+const hands = {};
+document.querySelectorAll('[data-hand]').forEach(el=>{hands[el.dataset.hand]=makeHand(el); hands[el.dataset.hand].set(0)});
+
+if(!RM){
+  const turb = document.querySelector('#boil feTurbulence'); let s=1;
+  setInterval(()=>{ if(!document.hidden) turb.setAttribute('seed', (s = s%6+1)); }, 140);
+}
+
+/* loader: the hand counts 1 to 6, once per visit */
+const loader = document.getElementById('loader');
+let seen = 1; try{ seen = sessionStorage.getItem('hc-seen'); }catch(e){}
+if(RM || seen){ loader.classList.add('done'); }
+else{
+  try{sessionStorage.setItem('hc-seen',1)}catch(e){}
+  const ln = document.getElementById('ln'); let i=1;
+  hands.l.set(1);
+  const t = setInterval(()=>{ i++; if(i>6){clearInterval(t); setTimeout(()=>loader.classList.add('done'),260); return;}
+    hands.l.set(i); ln.textContent=i; }, 230);
+}
+
+/* the work, as two innings */
+const by = id => WORK.find(w=>w.id===id);
+const COVERS = {myon:'images/hc/myon.jpg', dishcover:'images/hc/dishcover.jpg', hooker:'images/hc/hooker.jpg', marlowe:'images/hc/marlowe.jpg', demortuis:'images/hc/demortuis.jpg'};
+const SIDES = {
+  ux:{name:'UX', sub:'Apps and interfaces, from research to a shipped front end.', ids:['myon','cogniva','dishcover','heard','lyricwave']},
+  games:{name:'Games', sub:'Games I designed and built, on screen and on the table.', ids:['hooker','demortuis','strife','marlowe']}
+};
+const lens = new URLSearchParams(location.search).get('for');
+let order = lens==='games' ? ['games','ux'] : ['ux','games'];
+let collapseSecond = lens==='ux' || lens==='games';
+const box = document.getElementById('innings');
+
+function ballHTML(p,n,side){
+  const cover = COVERS[p.id] || p.cover;
+  const award = p.award ? `<div class="award">${p.award}<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M1 7 C25 3 50 9 99 4"/></svg></div>` : '';
+  return `<article class="ball ${n%2?'':'alt'}" id="${side}-${n}" data-side="${side}" data-n="${n}">
+    <a class="shot" href="work-${p.id}.html" tabindex="-1" aria-hidden="true" style="--b:${p.bg||'#e9e2d2'}"><div class="clip"><img src="${cover}" alt="" loading="lazy" ${p.pos?`style="object-position:${p.pos}"`:''}></div></a>
+    <div class="txt">
+      <div class="no">ball ${n}</div>
+      <h3><a href="work-${p.id}.html">${p.name}</a></h3>
+      <div class="meta">${p.label}, ${p.year}</div>
+      ${award}
+      <p class="line">${p.line}</p>
+      <a class="pen cs" href="work-${p.id}.html">Read the case study${UL}</a>
+    </div></article>`;
+}
+function render(){
+  box.innerHTML = order.map((side,k)=>{
+    const S = SIDES[side], collapsed = collapseSecond && k===1;
+    return `<section class="innings ${collapsed?'collapsed':''}" data-side="${side}" aria-labelledby="h-${side}">
+      <div class="inn-h"><h2 id="h-${side}"><small>${k===0?'First':'Second'} innings</small>${S.name}</h2>
+      ${k===0?`<button class="swap pen" data-swap>swap innings${UL}</button>`:''}</div>
+      <p class="pencil">${S.sub} ${S.ids.length} projects.</p>
+      <button class="bat pen" data-bat>Bat anyway?${UL}</button>
+      ${S.ids.map((id,i)=>ballHTML(by(id),i+1,side)).join('')}
+    </section>`;
+  }).join('');
+  bind(); score(order[0],1);
+}
+
+const board = document.getElementById('board'), balls = document.getElementById('balls'), run = document.getElementById('run');
+const bn = document.getElementById('bn'), bs = document.getElementById('bs');
+let state = {side:order[0], n:1};
+function score(side,n){
+  state={side,n};
+  const tot = SIDES[side].ids.length;
+  board.innerHTML = order.map(s=>{
+    const t=SIDES[s].ids.length, done = s===side ? n : (order.indexOf(s)<order.indexOf(side) ? t : 0);
+    return `<div class="${s===side?'now':''}"><span>${SIDES[s].name}</span><span>${done}/${t}</span></div>`;
+  }).join('');
+  balls.innerHTML = SIDES[side].ids.map((id,i)=>`<button data-go="${side}-${i+1}" class="${i+1===n?'on':''}" aria-label="Ball ${i+1}: ${by(id).name}">${i+1}<svg viewBox="0 0 44 44"><path d="M30 6 C44 12 44 34 26 40 C10 44 2 32 4 20 C6 10 16 4 26 5"/></svg></button>`).join('');
+  run.textContent = n; bn.textContent = n; bs.innerHTML = `${SIDES[side].name}<br>${n}/${tot}`;
+  hands.main.set(n); hands.badge.set(n);
+}
+balls.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b) document.getElementById(b.dataset.go).scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
+
+let io;
+function bind(){
+  io && io.disconnect();
+  io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const d=e.target.dataset; score(d.side,+d.n);} }),{rootMargin:'-45% 0px -45% 0px'});
+  box.querySelectorAll('.ball').forEach(b=>{
+    io.observe(b);
+    const thumbs=()=>{hands.main.set(6);hands.badge.set(6);run.textContent='6';bn.textContent='6';};
+    const back=()=>score(state.side,state.n);
+    b.querySelectorAll('.cs,h3 a,.shot').forEach(a=>{a.addEventListener('mouseenter',thumbs);a.addEventListener('mouseleave',back);a.addEventListener('focus',thumbs);a.addEventListener('blur',back)});
+  });
+  box.querySelector('[data-swap]')?.addEventListener('click',()=>{order.reverse(); render(); document.getElementById('work').scrollIntoView({behavior:RM?'auto':'smooth'})});
+  box.querySelectorAll('[data-bat]').forEach(b=>b.addEventListener('click',()=>{collapseSecond=false; b.closest('.innings').classList.remove('collapsed'); b.remove();}));
+}
+render();
+if(lens){ requestAnimationFrame(()=>document.getElementById('work').scrollIntoView()); }
+
+const badge = document.getElementById('badge');
+new IntersectionObserver(es=>es.forEach(e=>badge.classList.toggle('show',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'}).observe(box);
+
+/* the toss */
+const stage = document.getElementById('stage'), result = document.getElementById('result');
+const nYou = document.getElementById('nYou'), nMe = document.getElementById('nMe');
+const RING1='<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M10 6 C40 -2 92 2 96 18 C100 34 60 40 30 37 C6 35 -2 24 4 14 C8 8 18 4 26 4"/></svg>';
+const RING2='<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M86 5 C56 -2 8 2 4 18 C0 34 40 40 70 37 C94 35 102 24 96 14 C92 8 82 4 74 5"/></svg>';
+let tossing=false;
+document.querySelectorAll('[data-call]').forEach(b=>b.addEventListener('click',()=>{
+  if(tossing) return; tossing=true;
+  const call=b.dataset.call;
+  stage.classList.remove('shown'); hands.you.set(0); hands.me.set(0);
+  result.innerHTML = '<span class="pencil">1, 2, 3...</span>';
+  const you=1+Math.floor(Math.random()*6), me=1+Math.floor(Math.random()*6);
+  [hands.you.svg, hands.me.svg].forEach(s=>{s.classList.remove('pump'); void s.getBoundingClientRect(); if(!RM) s.classList.add('pump');});
+  setTimeout(()=>{
+    hands.you.set(you); hands.me.set(me); nYou.textContent=you; nMe.textContent=me; stage.classList.add('shown');
+    const sum=you+me, par=sum%2?'odd':'even', won=par===call;
+    if(won){
+      result.innerHTML = `<div class="sum">${you} + ${me} = ${sum}, ${par}.</div>You won the toss. Who bats first?<div class="pick">
+        <button class="btn-h red" data-first="ux">UX${RING1}</button><button class="btn-h red" data-first="games">games${RING2}</button></div>`;
+    } else {
+      const first = Math.random()<.5?'ux':'games';
+      result.innerHTML = `<div class="sum">${you} + ${me} = ${sum}, ${par}.</div>I won the toss, so ${SIDES[first].name} bats first. <button class="pen" data-first="${first}">See it${UL}</button>`;
+    }
+    result.querySelectorAll('[data-first]').forEach(x=>x.addEventListener('click',()=>{
+      const f=x.dataset.first; order=[f, f==='ux'?'games':'ux']; render();
+      document.getElementById('work').scrollIntoView({behavior:RM?'auto':'smooth'});
+    }));
+    tossing=false;
+  }, RM?0:1000);
+}));
+})();
+</script>
+</body>
+</html>

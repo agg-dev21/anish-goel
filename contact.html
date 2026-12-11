@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Write to Anish Goel, game developer and designer in Savannah, GA. Roles, internships, freelance work, collaborations and portfolio builds." />
+<title>Contact Anish Goel</title>
+<meta property="og:title" content="Contact Anish Goel" />
+<meta property="og:site_name" content="Anish Goel" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://anishg-portfolio.vercel.app/images/share/home.jpg?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="favicon-ag.svg" type="image/svg+xml" />
+<link href="fonts/contact.css" rel="stylesheet" />
+<style>
+  :root { --bg: #071014; --ink: #ece4d0; --soft: #8f9c98; --line: rgba(236, 228, 208, .14); --lamp: #e9b44c; --tide: #a8ecd9; --font: "Archivo", "Helvetica Neue", Arial, sans-serif; --gut: 32px; --ease: cubic-bezier(.22, 1, .36, 1); }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+  body { font: 400 17px/1.55 var(--font); color: var(--ink); background: transparent; overflow-x: hidden; }
+  ::selection { background: var(--lamp); color: var(--bg); }
+  #abyss { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #071014; background-image: radial-gradient(rgba(236, 228, 208, .07) 1px, transparent 1.4px); background-size: 14px 14px; background-position: 7px 7px; }
+  #board { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  a { color: inherit; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { background: none; border: 0; cursor: pointer; padding: 0; }
+  :focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+  .wrap { max-width: 1480px; margin: 0 auto; padding-left: var(--gut); padding-right: var(--gut); }
+  .skip { position: absolute; left: -999px; z-index: 300; }
+  .skip:focus { left: 12px; top: 12px; background: var(--ink); color: var(--bg); padding: 8px 12px; }
+  .u { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); transition: transform .3s var(--ease), background .3s, color .3s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.solid { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .btn.solid:hover { background: var(--lamp); }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; transition: background .4s var(--ease); }
+  html.scrolled .nav { background: rgba(7, 16, 20, .84); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+  .nav .bar { display: flex; align-items: center; gap: 28px; max-width: 1480px; height: 66px; margin: 0 auto; padding: 0 var(--gut); }
+  .nav .me-link { margin-right: auto; font-weight: 700; font-stretch: 85%; font-size: 19px; letter-spacing: -.01em; text-decoration: none; }
+  .nav a.l { position: relative; font-size: 15px; text-decoration: none; opacity: .62; padding: 8px 0; transition: opacity .3s; }
+  .nav a.l:hover, .nav a.l[aria-current="page"] { opacity: 1; }
+  .nav a.l::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: var(--lamp); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s var(--ease); }
+  .nav a.l:hover::after, .nav a.l[aria-current="page"]::after { transform: scaleX(1); }
+  .nav .btn { height: 38px; padding: 0 16px; font-size: 15px; border-radius: 10px; }
+
+  .top { padding-top: 130px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px 72px; align-items: end; }
+  h1 { font-size: clamp(72px, 12vw, 210px); font-weight: 900; font-stretch: 75%; line-height: .82; letter-spacing: -.045em; margin-left: -.04em; }
+  .lede { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.35; max-width: 32ch; color: var(--soft); padding-bottom: 12px; }
+  .lede b { color: var(--ink); font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 48px 72px; margin-top: 72px; padding-bottom: 110px; align-items: start; }
+  form { display: grid; gap: 40px; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  legend, .lab { display: block; font: 700 13px/1 "Silkscreen", monospace; color: var(--lamp); margin-bottom: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pfnote { margin-top: 14px; padding: 12px 16px; border-radius: 14px; font-size: 15.5px; background: rgba(233, 180, 76, .12); box-shadow: inset 0 0 0 1px rgba(233, 180, 76, .45); }
+  .pfnote a { color: var(--lamp); font-weight: 700; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips label { cursor: pointer; padding: 12px 18px; border-radius: 999px; font-size: 16px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--line); transition: background .25s, color .25s, box-shadow .25s, transform .25s var(--ease); user-select: none; }
+  .chips label:hover { box-shadow: inset 0 0 0 1.5px rgba(236, 228, 208, .5); transform: translateY(-1px); }
+  .chips input:checked + label { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .chips input:focus-visible + label { outline: 2px solid var(--lamp); outline-offset: 3px; }
+  /* the first choice: three big cards that decide what the rest of the form asks */
+  .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .paths input { position: absolute; opacity: 0; pointer-events: none; }
+  .paths label { display: block; cursor: pointer; padding: 20px 20px 22px; border-radius: 18px; box-shadow: inset 0 0 0 1.5px var(--line); transition: background .3s, box-shadow .3s, transform .35s var(--ease); }
+  .paths label:hover { box-shadow: inset 0 0 0 1.5px rgba(236, 228, 208, .5); transform: translateY(-2px); }
+  .paths b { display: block; font-size: 22px; font-weight: 800; font-stretch: 85%; letter-spacing: -.015em; }
+  .paths span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--soft); }
+  .paths input:checked + label { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .paths input:checked + label span { color: rgba(7, 16, 20, .72); }
+  .paths input:focus-visible + label { outline: 2px solid var(--lamp); outline-offset: 3px; }
+  .branch { display: grid; gap: 34px; padding: 28px; border-radius: 22px; background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px var(--line); animation: open .45s var(--ease); }
+  .branch[hidden] { display: none; }
+  @keyframes open { from { opacity: 0; transform: translateY(10px); } }
+  legend i { font: 500 13px/1 var(--font); color: var(--soft); margin-left: 8px; font-style: normal; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; }
+  .f { display: flex; flex-direction: column; gap: 8px; }
+  .f label { font-size: 14px; color: var(--soft); display: flex; justify-content: space-between; gap: 10px; }
+  .f label i { font-style: normal; opacity: .7; }
+  .f input, .f textarea, .f select { width: 100%; background: rgba(255, 255, 255, .05); border: 0; border-radius: 14px; padding: 15px 16px; font-size: 18px; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .3s, background .3s; }
+  .f select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--soft) 50%), linear-gradient(135deg, var(--soft) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+  .f select option { background: #0c1a1f; color: var(--ink); }
+  .f textarea { min-height: 180px; resize: vertical; line-height: 1.45; }
+  .f input:focus, .f textarea:focus, .f select:focus { outline: none; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 2px var(--lamp); }
+  .f input::placeholder, .f textarea::placeholder { color: rgba(236, 228, 208, .32); }
+  .note { margin: 8px 2px 0; font-size: 14px; line-height: 1.5; color: var(--soft); max-width: 62ch; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .send { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .send .btn { height: 58px; padding: 0 34px; font-size: 18px; }
+  .send .btn[disabled] { opacity: .55; pointer-events: none; }
+  .status { font-size: 15px; color: var(--soft); max-width: 46ch; }
+  .status.bad { color: #ffb3a8; }
+  .status a { color: inherit; }
+
+  aside { position: sticky; top: 96px; display: grid; gap: 12px; }
+  .card { padding: 24px; border-radius: 22px; background: rgba(12, 26, 31, .88); box-shadow: inset 0 0 0 1px var(--line); }
+  .card b { display: block; font-size: 22px; font-weight: 800; font-stretch: 85%; letter-spacing: -.01em; }
+  .card p { color: var(--soft); margin-top: 6px; font-size: 15.5px; }
+  .card .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #5fd38a; margin-right: 8px; box-shadow: 0 0 0 3px rgba(95, 211, 138, .18); vertical-align: 1px; }
+  .direct { display: grid; gap: 8px; margin-top: 16px; }
+  .direct .btn { height: 46px; justify-content: space-between; padding: 0 18px; font-size: 15px; }
+  .direct .btn span { color: var(--soft); font-weight: 500; }
+
+  .done { display: none; padding: 48px; border-radius: 28px; background: rgba(12, 26, 31, .9); box-shadow: inset 0 0 0 1px var(--line); }
+  .done h2 { font-size: clamp(56px, 8vw, 128px); font-weight: 900; font-stretch: 75%; line-height: .85; letter-spacing: -.04em; color: var(--lamp); }
+  .done p { font-size: clamp(19px, 1.6vw, 24px); margin-top: 18px; max-width: 34ch; }
+  .done .btn { margin-top: 28px; margin-right: 8px; }
+  .sent form { display: none; } .sent .done { display: block; }
+
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 28px; font-size: 14px; color: var(--soft); }
+  .nav .me-link { gap: 0; }
+  @media (max-width: 430px) { .nav .me-link .sn { display: none; } .nav .bar { gap: 13px; } .nav a.l { font-size: 13.5px; } }
+  @media (max-width: 860px) {
+    :root { --gut: 16px; }
+    .nav .bar { height: 56px; gap: 16px; } .nav .btn { display: none; } .nav a.l { font-size: 14px; }
+    .top { padding-top: 96px; grid-template-columns: 1fr; gap: 20px; }
+    .grid { grid-template-columns: 1fr; margin-top: 44px; padding-bottom: 72px; }
+    .row { grid-template-columns: 1fr; }
+    .paths { grid-template-columns: 1fr; }
+    .branch { padding: 20px; }
+    aside { position: static; }
+    .done { padding: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+</style>
+<script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
+<style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #241a6e; }</style>
+<link rel="stylesheet" href="mobile.css" />
+</head>
+<body>
+<div id="abyss" aria-hidden="true"></div>
+<a class="skip" href="#form">Skip to the form</a>
+
+<header class="nav">
+  <div class="bar">
+    <a class="me-link" href="index.html">Anish<span class="sn">&nbsp;Goel</span></a>
+    <a class="l" href="index.html#work">Work</a>
+    <a class="l" href="index.html#about">About</a>
+    <a class="l" href="contact.html" aria-current="page">Contact</a>
+    <a class="l" href="portfolios.html">Portfolios</a>
+    <a class="l" href="pricing.html">Pricing</a>
+    <a class="btn" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap top">
+    <h1>Let's talk.</h1>
+    <p class="lede">Hiring, or have something you want made? Pick one and the form asks only what matters for it. <b>I usually reply within a day.</b></p>
+  </div>
+
+  <div class="wrap grid" id="box">
+    <div>
+      <form id="form" novalidate data-path="">
+        <fieldset>
+          <legend>What brings you here?</legend>
+          <div class="paths">
+            <input type="radio" name="path" id="pHire" value="hire" /><label for="pHire"><b>I'm hiring</b><span>A full-time role, an internship or a contract at your studio or company.</span></label>
+            <input type="radio" name="path" id="pProject" value="project" /><label for="pProject"><b>I have a project</b><span>A portfolio site, a website, a game, an app or a brand.</span></label>
+            <input type="radio" name="path" id="pOther" value="other" /><label for="pOther"><b>Something else</b><span>A collaboration, a question, or just hello.</span></label>
+          </div>
+        </fieldset>
+
+        <!-- for studios, companies and recruiters -->
+        <div class="branch" data-for="hire">
+          <fieldset>
+            <legend>The role</legend>
+            <div class="chips">
+              <input type="radio" name="role" id="r1" value="Full-time" /><label for="r1">Full-time</label>
+              <input type="radio" name="role" id="r2" value="Internship" /><label for="r2">Internship</label>
+              <input type="radio" name="role" id="r3" value="Contract or part-time" /><label for="r3">Contract or part-time</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>The work <i>pick any</i></legend>
+            <div class="chips">
+              <input type="checkbox" name="area" id="ar1" value="Game design" /><label for="ar1">Game design</label>
+              <input type="checkbox" name="area" id="ar2" value="Game development" /><label for="ar2">Game development</label>
+              <input type="checkbox" name="area" id="ar3" value="UX and UI" /><label for="ar3">UX and UI</label>
+              <input type="checkbox" name="area" id="ar4" value="Brand and visual design" /><label for="ar4">Brand and visual design</label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <div class="f"><label for="fOrg">Company or studio</label><input id="fOrg" maxlength="100" autocomplete="organization" placeholder="Where the role is" /></div>
+            <div class="f"><label for="fTitle">Your role there <i>optional</i></label><input id="fTitle" maxlength="80" autocomplete="organization-title" placeholder="Recruiter, art director, lead designer" /></div>
+            <div class="f"><label for="fLoc">Where <i>optional</i></label><select id="fLoc"><option value="">Pick one</option><option>Remote</option><option>On-site</option><option>Hybrid</option></select></div>
+            <div class="f"><label for="fStart">Starting <i>optional</i></label><select id="fStart"><option value="">Pick one</option><option>As soon as possible</option><option>Summer 2027</option><option>Within three months</option><option>Flexible</option></select></div>
+          </div>
+          <div class="f"><label for="fJob">The job post <i>optional</i></label><input id="fJob" type="url" maxlength="300" placeholder="https://" /></div>
+        </div>
+
+        <!-- for clients -->
+        <div class="branch" data-for="project">
+          <fieldset>
+            <legend>What you need <i>pick any</i></legend>
+            <div class="chips">
+              <input type="checkbox" name="kind" id="k1" value="Portfolio site" /><label for="k1">Portfolio site</label>
+              <input type="checkbox" name="kind" id="k2" value="Website" /><label for="k2">Website</label>
+              <input type="checkbox" name="kind" id="k3" value="Game or prototype" /><label for="k3">Game or prototype</label>
+              <input type="checkbox" name="kind" id="k4" value="App or UX design" /><label for="k4">App or UX design</label>
+              <input type="checkbox" name="kind" id="k5" value="Brand identity" /><label for="k5">Brand identity</label>
+            </div>
+            <p class="pfnote" id="pfNote" hidden>Portfolio sites have set prices, from $65. <a href="pricing.html">See pricing and start yours</a></p>
+          </fieldset>
+          <fieldset>
+            <legend>Budget</legend>
+            <div class="chips">
+              <input type="radio" name="budget" id="b1" value="Under $500" /><label for="b1">Under $500</label>
+              <input type="radio" name="budget" id="b2" value="$500 to $1,500" /><label for="b2">$500 to $1,500</label>
+              <input type="radio" name="budget" id="b3" value="$1,500 to $5,000" /><label for="b3">$1,500 to $5,000</label>
+              <input type="radio" name="budget" id="b4" value="Over $5,000" /><label for="b4">Over $5,000</label>
+              <input type="radio" name="budget" id="b5" value="Not sure yet" /><label for="b5">Not sure yet</label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <div class="f"><label for="fDue">Needed by <i>optional</i></label><select id="fDue"><option value="">Pick one</option><option>Within a month</option><option>In one to three months</option><option>Three months or more</option><option>No fixed date</option></select></div>
+            <div class="f"><label for="fSite">Your current site or work <i>optional</i></label><input id="fSite" type="url" maxlength="300" placeholder="https://" /></div>
+          </div>
+        </div>
+
+        <div>
+          <span class="lab">You</span>
+          <div class="row">
+            <div class="f"><label for="fName">Your name</label><input id="fName" name="name" required maxlength="80" autocomplete="name" placeholder="Jordan Lee" /></div>
+            <div class="f"><label for="fEmail">Your email</label><input id="fEmail" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@studio.com" /></div>
+          </div>
+        </div>
+        <div class="f"><label for="fFile">A file to share <i>optional</i></label><input id="fFile" type="url" maxlength="400" placeholder="https://drive.google.com/…" aria-describedby="fileNote" />
+          <p class="note" id="fileNote">A brief, a deck, a PDF: share it as a Google Drive, Dropbox, OneDrive, Box, Figma, Behance or GitHub link. I don't take uploads, so everything opens in a viewer first. Anything else you'd like to share, we can go over it on a call.</p></div>
+        <div class="f"><label for="fMsg"><span id="msgLab">Your message</span><span id="count">0 / 1500</span></label><textarea id="fMsg" name="message" required maxlength="1500" placeholder="What you have in mind, in your own words."></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="fHp">Leave this empty</label><input id="fHp" name="_honey" tabindex="-1" autocomplete="off" /></div>
+        <div class="send"><button class="btn solid" type="submit" id="sendBtn">Send to Anish</button><p class="status" id="status" role="status" aria-live="polite"></p></div>
+      </form>
+      <div class="done" id="done" tabindex="-1">
+        <h2>Sent.</h2>
+        <p id="doneText">Thanks. I'll write back within a day.</p>
+        <a class="btn solid" href="index.html#work">See the work</a><a class="btn" href="portfolios.html">See the portfolios I build</a>
+      </div>
+    </div>
+    <aside>
+      <div class="card">
+        <b>Anish Goel</b>
+        <p>Game developer and designer. BFA Interactive Design and Game Development, SCAD.</p>
+        <p><span class="dot" aria-hidden="true"></span>Available for work</p>
+        <p>Savannah, GA <span id="clock"></span></p>
+      </div>
+      <div class="card">
+        <b>Rather go direct?</b>
+        <div class="direct">
+          <button class="btn" type="button" id="copy">Copy my email <span>anishgoel.design@gmail.com</span></button>
+          <a class="btn" href="https://linkedin.com/in/anishg-design" target="_blank" rel="noopener">LinkedIn <span>anishg-design</span></a>
+          <a class="btn" href="https://instagram.com/anishg_dsgn" target="_blank" rel="noopener">Instagram <span>@anishg_dsgn</span></a>
+          <a class="btn" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé <span>PDF</span></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Anish Goel</span>
+    <a class="u" href="index.html">Back to the home page</a>
+  </div>
+</footer>
+
+<script src="cut.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+const TO = 'anishgoel.design@gmail.com';
+const FORM_KEY = 'bd7b5b49-a58f-429c-8d06-c9ccaa8e6367';
+addEventListener('scroll', () => root.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+// the time where he is
+const tick = () => { $('#clock').textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }).format(new Date()).toLowerCase() + ' there now'; };
+tick(); setInterval(tick, 30000);
+
+$('#copy').addEventListener('click', e => {
+  const b = e.currentTarget, s = b.querySelector('span'), was = s.textContent;
+  (navigator.clipboard ? navigator.clipboard.writeText(TO) : Promise.reject()).then(() => { s.textContent = 'Copied'; }, () => { s.textContent = 'Select it: ' + TO; });
+  setTimeout(() => { s.textContent = was; }, 2200);
+});
+
+// the form asks different things of someone hiring and someone with a project
+const form = $('#form'), msg = $('#fMsg');
+const COPY = {
+  hire: ['Tell me about the role', 'What the team makes, what you\'d want me to work on, and anything I should know.'],
+  project: ['Tell me about the project', 'What it is, who it\'s for, and what a great result looks like to you.'],
+  other: ['Your message', 'What you have in mind, in your own words.'],
+  '': ['Your message', 'What you have in mind, in your own words.'],
+};
+const setPath = p => {
+  form.dataset.path = p;
+  document.querySelectorAll('.branch').forEach(b => { const on = b.dataset.for === p; b.hidden = !on; b.querySelectorAll('input, select').forEach(i => { i.disabled = !on; }); });
+  $('#msgLab').textContent = COPY[p][0]; msg.placeholder = COPY[p][1];
+};
+form.addEventListener('change', e => { if (e.target.name === 'path') setPath(e.target.value); if (e.target.name === 'kind') $('#pfNote').hidden = !$('#k1').checked; });
+setPath('');
+msg.addEventListener('input', () => { $('#count').textContent = `${msg.value.length} / 1500`; });
+
+const status = $('#status'), btn = $('#sendBtn');
+const say = (t, bad) => { status.className = 'status' + (bad ? ' bad' : ''); status.textContent = t; };
+const picked = n => [...form.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value).join(', ');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  const name = v('#fName'), email = v('#fEmail'), message = v('#fMsg'), path = form.dataset.path;
+  if (!name) { $('#fName').focus(); return say('Add your name so I know who to write back to.', true); }
+  if (!email || !$('#fEmail').checkValidity()) { $('#fEmail').focus(); return say('That email doesn\'t look complete. Check it and send again.', true); }
+  for (const id of ['#fJob', '#fSite']) if (!$(id).disabled && v(id) && !$(id).checkValidity()) { $(id).focus(); return say('Links should start with https://', true); }
+  // shared files come as links to places that preview them safely, never as uploads
+  const FILE_HOSTS = ['drive.google.com', 'docs.google.com', 'dropbox.com', 'onedrive.live.com', '1drv.ms', 'sharepoint.com', 'box.com', 'figma.com', 'behance.net', 'github.com'];
+  if (v('#fFile')) {
+    let ok = false; try { const u = new URL(v('#fFile')); ok = u.protocol === 'https:' && FILE_HOSTS.some(h => u.hostname === h || u.hostname.endsWith('.' + h)); } catch (_) {}
+    if (!ok) { $('#fFile').focus(); return say('For files, use a Google Drive, Dropbox, OneDrive, Box, Figma, Behance or GitHub link.', true); }
+  }
+  if (message.length < 10) { msg.focus(); return say('Tell me a little more, even one sentence.', true); }
+  if ($('#fHp').value) return;
+  const role = picked('role'), org = v('#fOrg'), kinds = picked('kind'), budget = picked('budget');
+  const subject = path === 'hire' ? `Hiring: ${role ? role.toLowerCase() + ' role' : 'a role'}${org ? ' at ' + org : ''}, from ${name}`
+    : path === 'project' ? `Project: ${kinds ? kinds.toLowerCase() : 'a new project'}${budget ? ' (' + budget + ')' : ''}, from ${name}`
+    : `Message from ${name}`;
+  // the email reads top to bottom: what kind of message, the details, what they said, who to write back to
+  const fields = path === 'hire' ? { 'Looking for': 'Someone to hire', Role: role, Work: picked('area'), Company: org, 'Their role': v('#fTitle'), Where: v('#fLoc'), Starting: v('#fStart'), 'Job post': v('#fJob') }
+    : path === 'project' ? { 'Looking for': 'A project', Needs: kinds, Budget: budget, 'Needed by': v('#fDue'), 'Current site or work': v('#fSite') }
+    : { 'Looking for': path === 'other' ? 'Something else' : 'Not said' };
+  btn.disabled = true; btn.textContent = 'Sending…'; say('');
+  try {
+    // Web3Forms delivers to anishgoel.design@gmail.com; the access key is public by design
+    const r = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(Object.fromEntries(Object.entries({
+        access_key: FORM_KEY, from_name: 'Anish Goel portfolio', replyto: email, subject,
+        ...fields, 'Shared file': v('#fFile'), Message: message, Name: name, Email: email, botcheck: '',
+      }).filter(([k, val]) => val || k === 'botcheck')))
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'not sent');
+    $('#doneText').textContent = `Thanks, ${name.split(/\s+/)[0]}. I'll write back to ${email} within a day${path === 'project' ? ', with a few questions and a rough plan' : ''}.`;
+    $('#box').classList.add('sent'); $('#done').focus();
+  } catch (err) {
+    btn.disabled = false; btn.textContent = 'Send to Anish';
+    status.className = 'status bad'; status.textContent = 'That didn\'t go through. Your message is still here. Try again, or email me at ';
+    const a = document.createElement('a'); a.href = `mailto:${TO}?subject=${encodeURIComponent(name + ': ' + about)}&body=${encodeURIComponent(message + '\n\n' + name + '\n' + email)}`; a.textContent = TO; status.append(a, '.');
+  }
+});
+
+// the same board as the rest of the site, spelling hello
+if (!still) {
+  const cv = document.createElement('canvas'); cv.id = 'board'; cv.setAttribute('aria-hidden', 'true'); $('#abyss').after(cv);
+  const ctx = cv.getContext('2d'), C = 14, off = document.createElement('canvas'), oc = off.getContext('2d', { willReadFrequently: true });
+  let W, H, cols, rows, lit, tgt, show, dl, t0 = performance.now(), px = -1e4, py = -1e4, raf = 0;
+  const go = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(frame); };
+  function size() {
+    W = innerWidth; H = innerHeight; cv.width = W; cv.height = H; cols = Math.ceil(W / C); rows = Math.ceil(H / C); const n = cols * rows;
+    lit = new Float32Array(n); show = new Float32Array(n); tgt = new Uint8Array(n); dl = new Float32Array(n).map(() => Math.random());
+    off.width = cols; off.height = rows; let fs = rows * .5; oc.font = `700 ${fs}px Silkscreen, monospace`; const mw = oc.measureText('hello').width; if (mw > cols * .9) { fs *= cols * .9 / mw; oc.font = `700 ${fs}px Silkscreen, monospace`; }
+    oc.fillStyle = '#fff'; oc.textAlign = 'center'; oc.textBaseline = 'middle'; oc.fillText('hello', cols / 2, rows * .62);
+    const d = oc.getImageData(0, 0, cols, rows).data; for (let i = 0; i < n; i++) tgt[i] = d[i * 4 + 3] > 110 ? 1 : 0;
+    t0 = performance.now(); go();
+  }
+  (document.fonts ? document.fonts.load('700 20px Silkscreen') : Promise.resolve()).then(size); size(); addEventListener('resize', size);
+  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; go(); }, { passive: true });
+  const GOLD = Array.from({ length: 65 }, (_, k) => `rgba(233,180,76,${(k / 64).toFixed(3)})`), TEAL = Array.from({ length: 65 }, (_, k) => `rgba(168,236,217,${(k / 64).toFixed(3)})`);
+  function frame(now) {
+    raf = 0; ctx.clearRect(0, 0, W, H); const tt = (now - t0) / 900; let busy = tt < 1.4;
+    if (px > -1e3) { const R = 120; for (let r = Math.max(0, Math.floor((py - R) / C)); r <= Math.min(rows - 1, Math.ceil((py + R) / C)); r++) for (let c = Math.max(0, Math.floor((px - R) / C)); c <= Math.min(cols - 1, Math.ceil((px + R) / C)); c++) { const d = Math.hypot(c * C + 7 - px, r * C + 7 - py); if (d < R) { const i = r * cols + c; lit[i] = Math.max(lit[i], (1 - d / R) ** 1.6); } } }
+    for (let i = 0; i < cols * rows; i++) {
+      if (tt > dl[i] && show[i] !== tgt[i]) { show[i] += (tgt[i] - show[i]) * .2; if (Math.abs(tgt[i] - show[i]) < .01) show[i] = tgt[i]; busy = true; }
+      if (lit[i] > .005) { lit[i] *= .93; busy = true; } else lit[i] = 0;
+      const s = show[i], l = lit[i]; if (s < .01 && l < .01) continue;
+      const x = (i % cols) * C + 2, y = Math.floor(i / cols) * C + 2;
+      if (s > .01) { ctx.fillStyle = GOLD[Math.min(64, (s * .07 + l * .4) * 64 + .5 | 0)]; ctx.fillRect(x, y, C - 3, C - 3); }
+      else { ctx.fillStyle = TEAL[Math.min(64, (l * .35) * 64 + .5 | 0)]; ctx.fillRect(x + 1, y + 1, C - 5, C - 5); }
+    }
+    if (busy) raf = requestAnimationFrame(frame);
+  }
+}
+})();
+</script>
+<script src="mobile.js"></script>
+</body>
+</html>
